@@ -1,0 +1,940 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>🐱 来自土豆饼的重要邀请</title>
+
+    <!-- 二维码生成库 CDN -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js">
+    </script>
+
+    <style>
+        :root {
+            --pink: #ff8c94;
+            --pink-light: #ffe0e5;
+            --pink-dark: #e6737d;
+            --bg: #fff5f6;
+            --white: #ffffff;
+            --text: #4a3040;
+            --shadow: 0 8px 32px rgba(255, 140, 148, 0.15);
+            --shadow-lg: 0 16px 48px rgba(255, 140, 148, 0.25);
+            --cat-orange: #ffbc8c;
+            --cat-pink: #ffa8b8;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans SC', sans-serif;
+            background: var(--bg);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow-x: hidden;
+            -webkit-tap-highlight-color: transparent;
+            -webkit-font-smoothing: antialiased;
+            user-select: none;
+            -webkit-user-select: none;
+        }
+
+        /* 背景装饰 */
+        .bg-decoration {
+            position: fixed;
+            pointer-events: none;
+            z-index: 0;
+        }
+        .bg-circle {
+            position: fixed;
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 0;
+            animation: floatCircle 10s ease-in-out infinite;
+        }
+        .bg-circle:nth-child(1) {
+            width: 220px;
+            height: 220px;
+            background: radial-gradient(circle, rgba(255, 188, 140, 0.3) 0%, transparent 70%);
+            top: -80px;
+            left: -70px;
+            animation-delay: 0s;
+            animation-duration: 11s;
+        }
+        .bg-circle:nth-child(2) {
+            width: 160px;
+            height: 160px;
+            background: radial-gradient(circle, rgba(255, 140, 148, 0.25) 0%, transparent 70%);
+            bottom: -50px;
+            right: -60px;
+            animation-delay: -4s;
+            animation-duration: 9s;
+        }
+        .bg-circle:nth-child(3) {
+            width: 130px;
+            height: 130px;
+            background: radial-gradient(circle, rgba(255, 168, 184, 0.35) 0%, transparent 70%);
+            top: 45%;
+            left: -50px;
+            animation-delay: -7s;
+            animation-duration: 10s;
+        }
+        @keyframes floatCircle {
+            0%,
+            100% {
+                transform: translate(0, 0) scale(1);
+            }
+            25% {
+                transform: translate(25px, -35px) scale(1.12);
+            }
+            50% {
+                transform: translate(-15px, -20px) scale(0.88);
+            }
+            75% {
+                transform: translate(18px, 25px) scale(1.06);
+            }
+        }
+
+        /* 主容器 */
+        .main-container {
+            position: relative;
+            z-index: 10;
+            width: 100%;
+            max-width: 480px;
+            padding: 20px;
+            animation: fadeInUp 0.8s cubic-bezier(0.22, 0.61, 0.36, 1);
+        }
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* 卡片 */
+        .card {
+            background: var(--white);
+            border-radius: 32px;
+            padding: 32px 24px 28px;
+            box-shadow: var(--shadow-lg);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            border: 1px solid rgba(255, 140, 148, 0.15);
+        }
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(90deg, #ffc9a0, #ff8c94, #ffb0b8, #ffc9a0);
+            border-radius: 32px 32px 0 0;
+        }
+
+        /* 二维码页面 */
+        .qr-section .card-subtitle {
+            font-size: 14px;
+            color: #999;
+            margin-bottom: 4px;
+            letter-spacing: 2px;
+        }
+        .qr-section .card-title {
+            font-size: 22px;
+            font-weight: 700;
+            color: var(--pink-dark);
+            margin-bottom: 20px;
+        }
+        .qr-wrapper {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            background: #fffbfc;
+            border-radius: 20px;
+            border: 2px dashed #ffe0e5;
+            margin-bottom: 16px;
+            min-height: 280px;
+            position: relative;
+        }
+        .qr-wrapper canvas,
+        .qr-wrapper img {
+            border-radius: 12px;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
+        }
+        .qr-loading {
+            color: #ccc;
+            font-size: 14px;
+            letter-spacing: 1px;
+        }
+        .qr-url-display {
+            font-size: 12px;
+            color: #aaa;
+            margin-top: 8px;
+            background: #fafafa;
+            padding: 10px 14px;
+            border-radius: 10px;
+            line-height: 1.6;
+            word-break: break-all;
+        }
+        .qr-url-display code {
+            font-family: 'SF Mono', 'Consolas', monospace;
+            font-size: 11px;
+            color: #888;
+        }
+        .url-input-group {
+            display: flex;
+            gap: 8px;
+            margin-top: 12px;
+            flex-wrap: wrap;
+        }
+        .url-input {
+            flex: 1;
+            min-width: 180px;
+            padding: 12px 16px;
+            border: 2px solid #ffe0e5;
+            border-radius: 14px;
+            font-size: 13px;
+            outline: none;
+            transition: all 0.3s;
+            background: #fffbfc;
+            color: #555;
+            font-family: inherit;
+        }
+        .url-input:focus {
+            border-color: var(--pink);
+            box-shadow: 0 0 0 4px rgba(255, 140, 148, 0.08);
+        }
+        .btn-update-url {
+            padding: 12px 20px;
+            background: var(--pink);
+            color: #fff;
+            border: none;
+            border-radius: 14px;
+            font-size: 13px;
+            cursor: pointer;
+            font-weight: 600;
+            letter-spacing: 1px;
+            transition: all 0.3s;
+            white-space: nowrap;
+            font-family: inherit;
+        }
+        .btn-update-url:hover {
+            background: var(--pink-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(255, 140, 148, 0.35);
+        }
+        .btn-update-url:active {
+            transform: scale(0.95);
+        }
+        .hint-text {
+            font-size: 12px;
+            color: #bbb;
+            margin-top: 10px;
+            letter-spacing: 1px;
+        }
+        .hint-text.warning {
+            color: #ff9f43;
+            font-weight: 500;
+        }
+
+        /* 邀请页 */
+        .invite-section .cat-image-wrapper {
+            width: 100%;
+            max-width: 280px;
+            margin: 0 auto 20px;
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            aspect-ratio: 1 / 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #fff5f0, #ffeef2);
+            border: 3px solid #ffe0e5;
+            position: relative;
+            transition: all 0.3s ease;
+        }
+        .cat-image-wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: opacity 0.5s ease;
+        }
+        .cat-image-wrapper svg {
+            width: 80%;
+            height: 80%;
+            transition: all 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+        .cat-image-wrapper.shake {
+            animation: catShake 0.6s ease;
+        }
+        @keyframes catShake {
+            0%,
+            100% {
+                transform: translateX(0);
+            }
+            20% {
+                transform: translateX(-6px);
+            }
+            40% {
+                transform: translateX(6px);
+            }
+            60% {
+                transform: translateX(-4px);
+            }
+            80% {
+                transform: translateX(4px);
+            }
+        }
+        .invite-section .invite-question {
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--text);
+            margin-bottom: 24px;
+            letter-spacing: 1px;
+            line-height: 1.6;
+        }
+        .btn-group {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            align-items: center;
+        }
+        .btn-option {
+            display: block;
+            width: 100%;
+            max-width: 340px;
+            padding: 16px 28px;
+            border: none;
+            border-radius: 50px;
+            font-size: 17px;
+            font-weight: 700;
+            cursor: pointer;
+            letter-spacing: 2px;
+            transition: all 0.35s cubic-bezier(0.22, 0.61, 0.36, 1);
+            position: relative;
+            overflow: hidden;
+            font-family: inherit;
+            outline: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .btn-option::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(circle at center, rgba(255, 255, 255, 0.4) 0%, transparent 60%);
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+        .btn-option:hover::after {
+            opacity: 1;
+        }
+        .btn-option:active {
+            transform: scale(0.94);
+        }
+        .btn-think {
+            background: linear-gradient(135deg, #e0e0e0, #c0c0c0);
+            color: #555;
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+        }
+        .btn-think:hover {
+            box-shadow: 0 10px 24px rgba(0, 0, 0, 0.12);
+            transform: translateY(-2px);
+        }
+        .btn-very-willing {
+            background: linear-gradient(135deg, #ff8c94, #ff5e6b);
+            color: #fff;
+            font-size: 19px;
+            padding: 20px 28px;
+            box-shadow: 0 10px 32px rgba(255, 94, 107, 0.35);
+            animation: softPulse 2.8s ease-in-out infinite;
+            letter-spacing: 3px;
+        }
+        .btn-very-willing:hover {
+            box-shadow: 0 14px 40px rgba(255, 94, 107, 0.5);
+            transform: translateY(-4px) scale(1.03);
+        }
+        @keyframes softPulse {
+            0%,
+            100% {
+                box-shadow: 0 10px 32px rgba(255, 94, 107, 0.35);
+            }
+            50% {
+                box-shadow: 0 16px 44px rgba(255, 94, 107, 0.55);
+            }
+        }
+        .btn-option .emoji {
+            display: inline-block;
+            margin: 0 5px;
+            animation: bounceEmoji 1s ease-in-out infinite;
+        }
+        .btn-option .emoji:nth-child(2) {
+            animation-delay: 0.2s;
+        }
+        @keyframes bounceEmoji {
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+            30% {
+                transform: translateY(-6px);
+            }
+            60% {
+                transform: translateY(0);
+            }
+        }
+
+        /* ========== 结果页 - 图片全屏化修改 ========== */
+        .result-section .card {
+            /* 减小内边距，让图片更靠边 */
+            padding: 12px;
+            border-radius: 24px;
+            /* 让卡片宽度接近屏幕 */
+            max-width: 100%;
+        }
+        .result-section .result-image-wrapper {
+            width: 100%;                /* 占满卡片宽度 */
+            max-width: 100%;           /* 移除之前的 350px 限制 */
+            margin: 0 auto 10px;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: var(--shadow-lg);
+            /* 移除固定宽高比，让图片按原始比例显示 */
+            aspect-ratio: auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #fff0f5, #ffe8ee);
+            border: 3px solid #ffe0e5;
+            animation: popIn 0.7s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        .result-section .result-image-wrapper img {
+            width: 100%;
+            height: auto;              /* 高度自适应，保持图片比例 */
+            object-fit: contain;       /* 完整显示图片，不留白裁剪 */
+            display: block;
+        }
+        .result-section .result-message {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--pink-dark);
+            margin-top: 12px;
+            letter-spacing: 2px;
+            animation: fadeInUp 0.6s 0.3s both;
+        }
+        .result-section .result-sub-message {
+            font-size: 14px;
+            color: #c0909a;
+            margin-top: 6px;
+            letter-spacing: 1px;
+            animation: fadeInUp 0.6s 0.5s both;
+        }
+        @keyframes popIn {
+            from {
+                opacity: 0;
+                transform: scale(0.7);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        /* 飘落动画 */
+        .floating-hearts {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 5;
+        }
+        .floating-heart {
+            position: absolute;
+            font-size: 24px;
+            animation: fallDown linear forwards;
+            opacity: 0;
+            pointer-events: none;
+        }
+        @keyframes fallDown {
+            0% {
+                transform: translateY(-60px) rotate(0deg) scale(0.4);
+                opacity: 0;
+            }
+            5% {
+                opacity: 0.8;
+            }
+            40% {
+                opacity: 0.7;
+            }
+            80% {
+                opacity: 0.3;
+            }
+            100% {
+                transform: translateY(105vh) rotate(720deg) scale(1.2);
+                opacity: 0;
+            }
+        }
+
+        /* Toast */
+        .toast {
+            position: fixed;
+            top: 30px;
+            left: 50%;
+            transform: translateX(-50%) translateY(-120px);
+            background: #333;
+            color: #fff;
+            padding: 12px 24px;
+            border-radius: 30px;
+            font-size: 14px;
+            z-index: 999;
+            letter-spacing: 1px;
+            transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            pointer-events: none;
+        }
+        .toast.show {
+            transform: translateX(-50%) translateY(0);
+        }
+
+        @media (max-width: 400px) {
+            .card {
+                padding: 24px 14px 20px;
+                border-radius: 26px;
+            }
+            .btn-option {
+                font-size: 15px;
+                padding: 14px 20px;
+                letter-spacing: 1px;
+            }
+            .btn-very-willing {
+                font-size: 17px;
+                padding: 16px 20px;
+                letter-spacing: 2px;
+            }
+            .invite-section .invite-question {
+                font-size: 17px;
+            }
+            .qr-wrapper {
+                padding: 14px;
+                min-height: 240px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 背景装饰 -->
+    <div class="bg-circle"></div>
+    <div class="bg-circle"></div>
+    <div class="bg-circle"></div>
+
+    <!-- 飘落心形容器 -->
+    <div class="floating-hearts" id="floatingHearts"></div>
+
+    <!-- Toast -->
+    <div class="toast" id="toast"></div>
+
+    <!-- 主容器 -->
+    <div class="main-container" id="mainContainer"></div>
+
+    <script>
+        (function() {
+            // ============ DOM 引用 ============
+            const mainContainer = document.getElementById('mainContainer');
+            const floatingHearts = document.getElementById('floatingHearts');
+            const toast = document.getElementById('toast');
+
+            // ============ 工具函数 ============
+            function showToast(msg, duration = 2500) {
+                toast.textContent = msg;
+                toast.classList.add('show');
+                clearTimeout(toast._timeout);
+                toast._timeout = setTimeout(() => {
+                    toast.classList.remove('show');
+                }, duration);
+            }
+
+            // ============ 页面状态判断 ============
+            function getPageState() {
+                const params = new URLSearchParams(window.location.search);
+                const page = params.get('page');
+                if (page === 'invite') return 'invite';
+                if (page === 'result') return 'result';
+                return 'showQR';
+            }
+
+            // ============ URL构建 ============
+            function buildInviteURL(baseURL) {
+                const url = new URL(baseURL);
+                url.searchParams.set('page', 'invite');
+                return url.toString();
+            }
+
+            function buildResultURL(baseURL) {
+                const url = new URL(baseURL);
+                url.searchParams.set('page', 'result');
+                return url.toString();
+            }
+
+            function getDefaultBaseURL() {
+                const loc = window.location;
+                if (loc.protocol === 'file:') return '';
+                return loc.origin + loc.pathname;
+            }
+
+            // ============ ★ 图片配置（可替换为您的图片URL） ============
+            const HAPPY_CAT_IMAGE_URL = '';
+            const SAD_CAT_IMAGE_URL = '';
+            const RESULT_IMAGE_URL = '<a href="https://img.remit.ee/api/file/BQACAgUAAyEGAASHRsPbAAEU0Y9qHE339dgnK8-Sx2vJ4nQhj_jodQAC7ygAAnRa4FSiWNZdQR8kDDsE.jpg"><img src="https://img.remit.ee/api/file/BQACAgUAAyEGAASHRsPbAAEU0Y9qHE339dgnK8-Sx2vJ4nQhj_jodQAC7ygAAnRa4FSiWNZdQR8kDDsE.jpg" alt="BQACAgUAAyEGAASHRsPbAAEU0Y9qHE339dgnK8-Sx2vJ4nQhj_jodQAC7ygAAnRa4FSiWNZdQR8kDDsE.jpg" /></a>';
+
+            // ============ 猫咪SVG占位图 ============
+            function getHappyCatSVG() {
+                return `
+                <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+                    <polygon points="55,30 70,65 35,55" fill="#ffbc8c" stroke="#e89a6e" stroke-width="2"/>
+                    <polygon points="60,40 68,60 45,55" fill="#ffa8b8"/>
+                    <polygon points="145,30 130,65 165,55" fill="#ffbc8c" stroke="#e89a6e" stroke-width="2"/>
+                    <polygon points="140,40 132,60 155,55" fill="#ffa8b8"/>
+                    <circle cx="100" cy="100" r="68" fill="#ffbc8c" stroke="#e89a6e" stroke-width="3"/>
+                    <ellipse cx="100" cy="120" rx="38" ry="28" fill="#fff" opacity="0.8"/>
+                    <circle cx="76" cy="90" r="9" fill="#333"/>
+                    <circle cx="124" cy="90" r="9" fill="#333"/>
+                    <circle cx="79" cy="87" r="3" fill="#fff"/>
+                    <circle cx="127" cy="87" r="3" fill="#fff"/>
+                    <ellipse cx="100" cy="110" rx="6" ry="4" fill="#ff8a80"/>
+                    <path d="M 85 118 Q 100 132 115 118" fill="none" stroke="#555" stroke-width="3" stroke-linecap="round"/>
+                    <line x1="50" y1="105" x2="72" y2="110" stroke="#aaa" stroke-width="1.8" stroke-linecap="round"/>
+                    <line x1="48" y1="118" x2="70" y2="118" stroke="#aaa" stroke-width="1.8" stroke-linecap="round"/>
+                    <line x1="150" y1="105" x2="128" y2="110" stroke="#aaa" stroke-width="1.8" stroke-linecap="round"/>
+                    <line x1="152" y1="118" x2="130" y2="118" stroke="#aaa" stroke-width="1.8" stroke-linecap="round"/>
+                    <ellipse cx="68" cy="108" rx="10" ry="6" fill="#ffa8b8" opacity="0.5"/>
+                    <ellipse cx="132" cy="108" rx="10" ry="6" fill="#ffa8b8" opacity="0.5"/>
+                </svg>`;
+            }
+
+            function getSadCatSVG() {
+                return `
+                <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+                    <polygon points="50,35 68,68 30,60" fill="#ffbc8c" stroke="#e89a6e" stroke-width="2"/>
+                    <polygon points="55,44 64,63 40,59" fill="#ffa8b8"/>
+                    <polygon points="150,35 132,68 170,60" fill="#ffbc8c" stroke="#e89a6e" stroke-width="2"/>
+                    <polygon points="145,44 136,63 160,59" fill="#ffa8b8"/>
+                    <circle cx="100" cy="100" r="68" fill="#ffbc8c" stroke="#e89a6e" stroke-width="3"/>
+                    <ellipse cx="100" cy="120" rx="38" ry="28" fill="#fff" opacity="0.8"/>
+                    <circle cx="76" cy="92" r="9" fill="#333"/>
+                    <circle cx="124" cy="92" r="9" fill="#333"/>
+                    <circle cx="79" cy="89" r="3" fill="#fff"/>
+                    <circle cx="127" cy="89" r="3" fill="#fff"/>
+                    <ellipse cx="72" cy="105" rx="3" ry="6" fill="#81d4fa" opacity="0.8"/>
+                    <ellipse cx="128" cy="105" rx="3" ry="6" fill="#81d4fa" opacity="0.8"/>
+                    <ellipse cx="100" cy="110" rx="6" ry="4" fill="#ff8a80"/>
+                    <path d="M 85 122 Q 100 108 115 122" fill="none" stroke="#555" stroke-width="3" stroke-linecap="round"/>
+                    <line x1="48" y1="103" x2="70" y2="113" stroke="#aaa" stroke-width="1.8" stroke-linecap="round"/>
+                    <line x1="46" y1="116" x2="68" y2="120" stroke="#aaa" stroke-width="1.8" stroke-linecap="round"/>
+                    <line x1="152" y1="103" x2="130" y2="113" stroke="#aaa" stroke-width="1.8" stroke-linecap="round"/>
+                    <line x1="154" y1="116" x2="132" y2="120" stroke="#aaa" stroke-width="1.8" stroke-linecap="round"/>
+                    <ellipse cx="68" cy="108" rx="10" ry="6" fill="#ffa8b8" opacity="0.4"/>
+                    <ellipse cx="132" cy="108" rx="10" ry="6" fill="#ffa8b8" opacity="0.4"/>
+                    <circle cx="60" cy="102" r="2" fill="#81d4fa" opacity="0.6"/>
+                    <circle cx="140" cy="102" r="2" fill="#81d4fa" opacity="0.6"/>
+                </svg>`;
+            }
+
+            function getResultPlaceholderSVG() {
+                return `
+                <svg viewBox="0 0 120 90" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                        <radialGradient id="sunGrad" cx="50%" cy="50%" r="50%">
+                            <stop offset="0%" stop-color="#ffda79"/>
+                            <stop offset="100%" stop-color="#ff9f43"/>
+                        </radialGradient>
+                    </defs>
+                    <circle cx="60" cy="40" r="25" fill="url(#sunGrad)" opacity="0.9"/>
+                    <g stroke="#ff5e6b" stroke-width="2.5" stroke-linecap="round">
+                        <line x1="60" y1="8" x2="60" y2="14"><animate attributeName="y1" values="8;4;8" dur="1.5s" repeatCount="indefinite"/></line>
+                        <line x1="60" y1="66" x2="60" y2="72"><animate attributeName="y1" values="66;70;66" dur="1.5s" repeatCount="indefinite"/></line>
+                        <line x1="28" y1="40" x2="34" y2="40"><animate attributeName="x1" values="28;24;28" dur="1.5s" repeatCount="indefinite"/></line>
+                        <line x1="86" y1="40" x2="92" y2="40"><animate attributeName="x1" values="86;90;86" dur="1.5s" repeatCount="indefinite"/></line>
+                    </g>
+                    <text x="60" y="78" text-anchor="middle" font-size="10" fill="#e85575" font-weight="bold">✨ 喵～太棒了！✨</text>
+                    <circle cx="30" cy="20" r="2" fill="#ffb3c6" opacity="0.7"><animate attributeName="opacity" values="0.7;0.2;0.7" dur="2s" repeatCount="indefinite"/></circle>
+                    <circle cx="90" cy="55" r="2" fill="#ffb3c6" opacity="0.7"><animate attributeName="opacity" values="0.2;0.7;0.2" dur="2s" repeatCount="indefinite"/></circle>
+                </svg>`;
+            }
+
+            // ============ 渲染邀请页 ============
+            function renderInvitePage() {
+                const initialCatHTML = HAPPY_CAT_IMAGE_URL ?
+                    `<img src="${HAPPY_CAT_IMAGE_URL}" alt="笑脸小猫" loading="eager">` :
+                    getHappyCatSVG();
+
+                mainContainer.innerHTML = `
+                <div class="card invite-section">
+                    <div class="cat-image-wrapper" id="catImageWrapper">
+                        ${initialCatHTML}
+                    </div>
+                    <p class="invite-question">
+                        🐱 我会一直...看着你回答...
+                    </p>
+                    <div class="btn-group">
+                        <button class="btn-option btn-think" id="btnThink">
+                            🤔 我要想想
+                        </button>
+                        <button class="btn-option btn-very-willing" id="btnVeryWilling">
+                            <span class="emoji">😻</span> 非常非常非常非常愿意！<span class="emoji">💖</span>
+                        </button>
+                    </div>
+                </div>`;
+
+                const catImageWrapper = document.getElementById('catImageWrapper');
+                const btnThink = document.getElementById('btnThink');
+                const btnVeryWilling = document.getElementById('btnVeryWilling');
+                let isSad = false;
+
+                btnThink.addEventListener('click', function() {
+                    if (isSad) return;
+                    isSad = true;
+                    const sadCatHTML = SAD_CAT_IMAGE_URL ?
+                        `<img src="${SAD_CAT_IMAGE_URL}" alt="哭泣小猫" loading="eager">` :
+                        getSadCatSVG();
+                    catImageWrapper.classList.add('shake');
+                    setTimeout(() => {
+                        catImageWrapper.classList.remove('shake');
+                    }, 600);
+                    catImageWrapper.style.opacity = '0';
+                    setTimeout(() => {
+                        catImageWrapper.innerHTML = sadCatHTML;
+                        catImageWrapper.style.opacity = '1';
+                    }, 300);
+                    btnThink.innerHTML = '😿 再想想...';
+                    btnThink.style.opacity = '0.8';
+                });
+
+                btnVeryWilling.addEventListener('click', function() {
+                    this.style.transform = 'scale(0.9)';
+                    setTimeout(() => {
+                        this.style.transform = '';
+                    }, 200);
+                    setTimeout(() => {
+                        const resultURL = buildResultURL(window.location.href);
+                        window.location.href = resultURL;
+                    }, 350);
+                });
+
+                startFloatingHearts(22);
+            }
+
+            // ============ 渲染结果页（图片已全屏化） ============
+            function renderResultPage() {
+                const resultImageHTML = RESULT_IMAGE_URL ?
+                    `<img src="${RESULT_IMAGE_URL}">` :
+                    getResultPlaceholderSVG();
+
+                mainContainer.innerHTML = `
+                <div class="card result-section">
+                    <div class="result-image-wrapper">
+                        ${resultImageHTML}
+                    </div>
+                    <p class="result-message">🎉 嘿嘿我就知道！🎉</p>
+                    <p class="result-sub-message">现在可以查收我的邀请函啦！ 🐱💕</p>
+                </div>`;
+                startFloatingHearts(18);
+            }
+
+            // ============ 渲染二维码展示页 ============
+            function renderQRPage() {
+                const defaultBaseURL = getDefaultBaseURL();
+                const isLocalFile = window.location.protocol === 'file:';
+
+                mainContainer.innerHTML = `
+                <div class="card qr-section">
+                    <p class="card-subtitle">📱 扫描二维码</p>
+                    <p class="card-title">查看一则土豆饼的邀请 🐱</p>
+                    <div class="qr-wrapper" id="qrWrapper">
+                        <span class="qr-loading" id="qrLoading">✨ 正在生成二维码...</span>
+                    </div>
+                    <div class="qr-url-display" id="qrUrlDisplay">
+                        ${isLocalFile
+                            ? '<span style="color:#ff9f43;">⚠️ 本地文件无法生成可扫描二维码</span><br><small>请在下方输入部署后的网址</small>'
+                            : '二维码指向：<br><code>' + buildInviteURL(defaultBaseURL) + '</code>'}
+                    </div>
+                    <div class="url-input-group">
+                        <input
+                            type="text"
+                            class="url-input"
+                            id="urlInput"
+                            placeholder="${isLocalFile ? '请输入部署后的完整网址...' : '自定义URL（可选）...'}"
+                            value="${isLocalFile ? '' : buildInviteURL(defaultBaseURL)}"
+                        >
+                        <button class="btn-update-url" id="btnUpdateURL">🔄 更新二维码</button>
+                    </div>
+                    <p class="hint-text ${isLocalFile ? 'warning' : ''}">
+                        ${isLocalFile
+                            ? '💡 请将此HTML文件部署到服务器，然后输入网址生成二维码'
+                            : '💡 可修改上方网址后点击"更新二维码"'}
+                    </p>
+                </div>`;
+
+                const generateQR = (url) => {
+                    const qrWrapper = document.getElementById('qrWrapper');
+                    const qrLoading = document.getElementById('qrLoading');
+                    const qrUrlDisplay = document.getElementById('qrUrlDisplay');
+
+                    if (!url || url.trim() === '') {
+                        qrWrapper.innerHTML = '<span class="qr-loading" style="color:#ff9f43;">⚠️ 请输入有效的网址</span>';
+                        return;
+                    }
+
+                    qrWrapper.innerHTML = '';
+                    const loadingSpan = document.createElement('span');
+                    loadingSpan.className = 'qr-loading';
+                    loadingSpan.textContent = '✨ 正在生成二维码...';
+                    qrWrapper.appendChild(loadingSpan);
+
+                    qrUrlDisplay.innerHTML = '二维码指向：<br><code>' + url + '</code>';
+
+                    setTimeout(() => {
+                        qrWrapper.innerHTML = '';
+                        try {
+                            if (typeof QRCode !== 'undefined') {
+                                new QRCode(qrWrapper, {
+                                    text: url,
+                                    width: 260,
+                                    height: 260,
+                                    colorDark: '#4a3040',
+                                    colorLight: '#ffffff',
+                                    correctLevel: QRCode.CorrectLevel.M,
+                                });
+                                const canvas = qrWrapper.querySelector('canvas');
+                                if (canvas) canvas.style.borderRadius = '12px';
+                                const img = qrWrapper.querySelector('img');
+                                if (img) img.style.borderRadius = '12px';
+                            } else {
+                                throw new Error('QRCode库未加载');
+                            }
+                        } catch (e) {
+                            console.error(e);
+                            qrWrapper.innerHTML =
+                                '<span class="qr-loading" style="color:#e85575;">❌ 二维码库加载失败<br><small>请检查网络连接后刷新页面</small></span>';
+                        }
+                    }, 200);
+                };
+
+                const initialURL = isLocalFile ? '' : buildInviteURL(defaultBaseURL);
+                if (initialURL) {
+                    setTimeout(() => generateQR(initialURL), 100);
+                } else {
+                    document.getElementById('qrWrapper').innerHTML =
+                        '<span class="qr-loading" style="color:#ff9f43;">⚠️ 请在下方输入网址后生成二维码</span>';
+                }
+
+                const btnUpdateURL = document.getElementById('btnUpdateURL');
+                const urlInput = document.getElementById('urlInput');
+                btnUpdateURL.addEventListener('click', () => {
+                    const newURL = urlInput.value.trim();
+                    if (!newURL) {
+                        showToast('⚠️ 请先输入有效的网址');
+                        return;
+                    }
+                    let finalURL = newURL;
+                    try {
+                        const urlObj = new URL(newURL);
+                        urlObj.searchParams.set('page', 'invite');
+                        finalURL = urlObj.toString();
+                    } catch (e) {
+                        if (newURL.includes('?')) {
+                            finalURL = newURL + '&page=invite';
+                        } else {
+                            finalURL = newURL + '?page=invite';
+                        }
+                    }
+                    urlInput.value = finalURL;
+                    generateQR(finalURL);
+                    showToast('✅ 二维码已更新！');
+                });
+                urlInput.addEventListener('keydown', (e) => {
+                    if (e.key === 'Enter') btnUpdateURL.click();
+                });
+            }
+
+            // ============ 飘落特效 ============
+            function startFloatingHearts(count = 20) {
+                floatingHearts.innerHTML = '';
+                const emojis = ['💕', '💖', '💗', '💝', '💘', '🐱', '🌸', '✨', '💐', '😻', '🧶'];
+
+                for (let i = 0; i < count; i++) {
+                    const heart = document.createElement('span');
+                    heart.classList.add('floating-heart');
+                    heart.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+                    heart.style.left = Math.random() * 95 + '%';
+                    heart.style.fontSize = (16 + Math.random() * 28) + 'px';
+                    heart.style.animationDuration = (4 + Math.random() * 8) + 's';
+                    heart.style.animationDelay = Math.random() * 5 + 's';
+                    floatingHearts.appendChild(heart);
+                }
+
+                const maxDuration = 13000;
+                const cleanup = setInterval(() => {
+                    if (getPageState() !== 'invite' && getPageState() !== 'result') {
+                        clearInterval(cleanup);
+                        floatingHearts.innerHTML = '';
+                    }
+                }, maxDuration);
+
+                window._heartCleanup = () => {
+                    clearInterval(cleanup);
+                    floatingHearts.innerHTML = '';
+                };
+            }
+
+            // ============ 主渲染 ============
+            function render() {
+                if (window._heartCleanup) window._heartCleanup();
+                floatingHearts.innerHTML = '';
+
+                const state = getPageState();
+                switch (state) {
+                    case 'invite':
+                        renderInvitePage();
+                        break;
+                    case 'result':
+                        renderResultPage();
+                        break;
+                    default:
+                        renderQRPage();
+                        break;
+                }
+            }
+
+            // ============ 初始化 ============
+            function init() {
+                if (typeof QRCode === 'undefined') {
+                    console.warn('QRCode库未加载，二维码功能可能不可用。');
+                }
+                render();
+                window.addEventListener('popstate', render);
+            }
+
+            if (document.readyState === 'loading') {
+                document.addEventListener('DOMContentLoaded', init);
+            } else {
+                init();
+            }
+
+            console.log('🐱 小猫邀请页面已就绪 - 结果页图片已全屏优化');
+        })();
+    </script>
+</body>
+</html>
